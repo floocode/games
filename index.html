@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Tarik Tambang Tebak Tokoh Alkitab ✝️</title>
+<style>
+:root{
+  --bg1:#e3f2fd;
+  --bg2:#ffffff;
+  --accent:#1976d2;
+  --accent-light:#64b5f6;
+}
+*{box-sizing:border-box;font-family:"Poppins","Segoe UI",sans-serif;}
+html,body{margin:0;padding:0;background:linear-gradient(180deg,var(--bg1),var(--bg2));}
+body{
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;padding:20px;
+  background-image:url('https://cdn.pixabay.com/photo/2016/02/19/11/19/cross-1207066_1280.jpg');
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+.arena{
+  width:95vw;max-width:1000px;
+  background:rgba(255,255,255,0.92);
+  border-radius:20px;padding:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+.teams{display:flex;justify-content:space-between;}
+.team{
+  flex:1;text-align:center;background:linear-gradient(180deg,#bbdefb,#e3f2fd);
+  margin:0 10px;padding:10px;border-radius:12px;
+  box-shadow:inset 0 0 6px rgba(0,0,0,0.1);
+}
+.teamA{border:2px solid #64b5f6;}
+.teamB{border:2px solid #81c784;}
+.team h2{margin:0;color:var(--accent);}
+.score{font-size:40px;font-weight:700;margin-top:5px;}
+.rope-area{margin:25px 0;position:relative;text-align:center;}
+.rope-track{
+  width:80%;height:14px;margin:auto;border-radius:999px;
+  background:rgba(0,0,0,0.15);position:relative;
+}
+.rope{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform 0.4s ease;
+}
+.flag{
+  width:50px;height:50px;border-radius:50%;
+  background:var(--accent-light);color:white;font-weight:700;font-size:22px;
+  display:flex;align-items:center;justify-content:center;
+}
+.line{height:8px;width:440px;border-radius:999px;
+  background:linear-gradient(90deg,#bbdefb,#64b5f6);}
+.questions-container{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;}
+.question-box{
+  flex:1;min-width:300px;background:white;border-radius:12px;
+  padding:16px;box-shadow:0 3px 6px rgba(0,0,0,0.1);
+}
+.question-box h3{margin:0;font-size:18px;}
+.choices{margin-top:10px;display:flex;flex-direction:column;gap:8px;}
+.choice{
+  background:#e3f2fd;border-radius:8px;padding:8px;text-align:center;
+  cursor:pointer;font-weight:500;
+}
+.choice.correct{background:#c8e6c9;}
+.choice.wrong{background:#ffcdd2;}
+.btn-start{
+  margin-top:12px;padding:10px 20px;font-weight:700;
+  border:none;border-radius:8px;cursor:pointer;
+  background:var(--accent);color:white;
+}
+</style>
+</head>
+<body>
+<div class="arena">
+  <div class="teams">
+    <div class="team teamA">
+      <h2>Tim Kasih 💙</h2>
+      <div id="scoreA" class="score">0</div>
+    </div>
+    <div class="team teamB">
+      <h2>Tim Damai 💚</h2>
+      <div id="scoreB" class="score">0</div>
+    </div>
+  </div>
+
+  <div class="rope-area">
+    <div class="rope-track" id="track">
+      <div class="rope" id="rope">
+        <div class="flag">✝️</div>
+        <div class="line"></div>
+        <div class="flag">✝️</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="questions-container">
+    <div class="question-box">
+      <h3 id="questionA">Tekan "Mulai Permainan" untuk memulai</h3>
+      <div id="choicesA" class="choices"></div>
+    </div>
+    <div class="question-box">
+      <h3 id="questionB">Tekan "Mulai Permainan" untuk memulai</h3>
+      <div id="choicesB" class="choices"></div>
+    </div>
+  </div>
+
+  <center><button class="btn-start" id="startBtn">Mulai Permainan</button></center>
+</div>
+
+<script>
+(function(){
+  // 🧩 50 Soal Alkitab (bisa kamu tambah terus)
+  const questionsBase = [
+    {q:'Siapa yang menolong bangsa Israel keluar dari Mesir?',choices:['Daud','Musa','Yosua','Elia'],a:1},
+    {q:'Siapa yang mengalahkan Goliat?',choices:['Saul','Samuel','Daud','Simson'],a:2},
+    {q:'Siapa ibu Yesus?',choices:['Maria','Marta','Elisabet','Sara'],a:0},
+    {q:'Siapa yang ditelan ikan besar?',choices:['Yusuf','Yunus','Daniel','Paulus'],a:1},
+    {q:'Siapa yang menyangkal Yesus?',choices:['Petrus','Yohanes','Tomas','Andreas'],a:0},
+    {q:'Siapa yang membangun bahtera?',choices:['Musa','Nuh','Yakub','Yusuf'],a:1},
+    {q:'Siapa bapak bangsa Israel?',choices:['Ishak','Yakub','Abraham','Yusuf'],a:2},
+    {q:'Siapa yang dilempar ke gua singa?',choices:['Daniel','Yunus','Simson','Ester'],a:0},
+    {q:'Siapa yang dijual oleh saudara-saudaranya?',choices:['Esau','Yusuf','Yakub','Ishak'],a:1},
+    {q:'Siapa yang menulis banyak mazmur?',choices:['Daud','Musa','Salomo','Samuel'],a:0},
+    {q:'Siapa yang menerima Sepuluh Perintah Allah?',choices:['Musa','Abraham','Ishak','Daud'],a:0},
+    {q:'Siapa murid yang dikenal sebagai "si kembar"?',choices:['Yohanes','Tomas','Petrus','Matius'],a:1},
+    {q:'Siapa yang membawa Injil ke banyak bangsa?',choices:['Paulus','Yohanes','Petrus','Markus'],a:0},
+    {q:'Siapa yang disalib di samping Yesus?',choices:['Penjahat','Yudas','Bartimeus','Nikodemus'],a:0},
+    {q:'Siapa yang memimpin Israel setelah Musa?',choices:['Kaleb','Harun','Yosua','Samuel'],a:2},
+    {q:'Siapa raja pertama Israel?',choices:['Daud','Saul','Salomo','Rehabeam'],a:1},
+    {q:'Siapa ayah Yakub?',choices:['Abraham','Ishak','Esau','Yusuf'],a:1},
+    {q:'Siapa istri Abraham?',choices:['Sara','Ribka','Rahel','Hana'],a:0},
+    {q:'Siapa istri Ishak?',choices:['Ribka','Sara','Rahel','Lia'],a:0},
+    {q:'Siapa anak Ishak?',choices:['Esau dan Yakub','Daud dan Salomo','Musa dan Harun','Yusuf dan Benyamin'],a:0},
+    {q:'Siapa yang menulis kitab Amsal?',choices:['Musa','Salomo','Daud','Paulus'],a:1},
+    {q:'Siapa yang menangkap ikan banyak setelah Yesus bangkit?',choices:['Petrus','Yohanes','Andreas','Yakobus'],a:0},
+    {q:'Siapa yang memimpin bangsa Israel menyeberang sungai Yordan?',choices:['Yosua','Musa','Kaleb','Harun'],a:0},
+    {q:'Siapa yang melihat semak terbakar?',choices:['Musa','Daud','Elia','Yesaya'],a:0},
+    {q:'Siapa yang dikenal dengan rambut panjangnya?',choices:['Simson','Samuel','Daud','Elia'],a:0},
+    {q:'Siapa nabi yang naik ke surga dengan kereta api?',choices:['Elia','Elisa','Yesaya','Yeremia'],a:0},
+    {q:'Siapa yang menulis kitab Wahyu?',choices:['Yohanes','Petrus','Paulus','Matius'],a:0},
+    {q:'Siapa raja yang terkenal karena hikmatnya?',choices:['Salomo','Daud','Saul','Rehabeam'],a:0},
+    {q:'Siapa yang mengkhianati Yesus?',choices:['Petrus','Yudas Iskariot','Paulus','Markus'],a:1},
+    {q:'Siapa yang disebut “batu karang” oleh Yesus?',choices:['Yohanes','Petrus','Tomas','Andreas'],a:1},
+    // tambahkan hingga 50 sesuai kebutuhan
+  ];
+
+  function shuffle(arr){ 
+    return arr.map(a=>[Math.random(),a]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]); 
+  }
+
+  let questionsA = [], questionsB = [];
+  let indexA=0, indexB=0, scoreA=0, scoreB=0, gameStarted=false;
+  const el=id=>document.getElementById(id);
+
+  function moveRope(){
+    const shift=(scoreB-scoreA)*10;
+    el('rope').style.transform=`translateX(${shift}px) translate(-50%,-50%)`;
+  }
+  function updateScore(){
+    el('scoreA').textContent=scoreA;
+    el('scoreB').textContent=scoreB;
+    moveRope();
+  }
+
+  function setQuestion(side){
+    const q = (side==='A'?questionsA:questionsB)[ side==='A'?indexA:indexB ];
+    el('question'+side).textContent=q.q;
+    const ch=el('choices'+side);
+    ch.innerHTML='';
+    q.choices.forEach((c,i)=>{
+      const div=document.createElement('div');
+      div.className='choice';
+      div.textContent=c;
+      div.onclick=()=>selectAnswer(side,i,q);
+      ch.appendChild(div);
+    });
+  }
+
+  function nextQuestionBoth(){
+    indexA++;
+    indexB++;
+    if(indexA>=questionsA.length) indexA=0;
+    if(indexB>=questionsB.length) indexB=0;
+    setQuestion('A');
+    setQuestion('B');
+  }
+
+  function selectAnswer(side,i,q){
+    const ch=document.querySelectorAll('#choices'+side+' .choice');
+    ch.forEach(c=>c.style.pointerEvents='none');
+    const correct = i===q.a;
+    ch[i].classList.add(correct?'correct':'wrong');
+    if(correct){
+      if(side==='A') scoreA++; else scoreB++;
+      updateScore();
+      setTimeout(nextQuestionBoth,900);
+    } else {
+      if(side==='A'){ indexA++; if(indexA>=questionsA.length) indexA=0; setTimeout(()=>setQuestion('A'),800);}
+      else { indexB++; if(indexB>=questionsB.length) indexB=0; setTimeout(()=>setQuestion('B'),800);}
+    }
+  }
+
+  el('startBtn').onclick=()=>{
+    if(!gameStarted){
+      gameStarted=true;
+      el('startBtn').style.display='none';
+      // 🔀 acak pertanyaan tiap tim
+      questionsA = shuffle([...questionsBase]);
+      questionsB = shuffle([...questionsBase]);
+      setQuestion('A');
+      setQuestion('B');
+    }
+  };
+})();
+</script>
+</body>
+</html>
